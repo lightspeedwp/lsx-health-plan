@@ -3,6 +3,15 @@ on:
   push:
     tags:
     - "*"
+
+permissions:
+  contents: read
+
+# Serialize deploys: two tags pushed together must not race on the same SVN.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   tag:
     name: New tag
